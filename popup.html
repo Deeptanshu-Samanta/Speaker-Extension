@@ -1,8 +1,114 @@
 <!DOCTYPE html>
 <html>
-  <body style="width: 180px; font-family: sans-serif; padding: 10px;">
-    <button id="readBtn" style="width: 100%; padding: 8px; margin-bottom: 6px;">Read Aloud</button>
-    <button id="stopBtn" style="width: 100%; padding: 8px;">Stop</button>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        width: 220px;
+        padding: 14px;
+        background-color: #0d1117;
+        color: #f0f6fc;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        border: 1px solid #30363d;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .dots {
+        display: flex;
+        gap: 3px;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+      }
+
+      .d1 { background: #ffee4a; }
+      .d2 { background: #ffc501; }
+      .d3 { background: #fe9600; }
+      .d4 { background: #f76707; }
+
+      .title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #f0f6fc;
+        letter-spacing: 0.2px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: all 0.15s ease;
+      }
+
+      #readBtn {
+        background: linear-gradient(135deg, #fe9600 0%, #f76707 100%);
+        color: #0d1117;
+        margin-bottom: 8px;
+        box-shadow: 0 0 10px rgba(254, 150, 0, 0.25);
+      }
+
+      #readBtn:hover {
+        background: linear-gradient(135deg, #ffc501 0%, #fe9600 100%);
+        box-shadow: 0 0 14px rgba(255, 197, 1, 0.4);
+      }
+
+      #stopBtn {
+        background-color: #161b22;
+        color: #ffc501;
+        border-color: #30363d;
+      }
+
+      #stopBtn:hover {
+        background-color: #21262d;
+        border-color: #fe9600;
+        color: #ffee4a;
+      }
+
+      .hint {
+        margin-top: 10px;
+        font-size: 11px;
+        color: #8b949e;
+        line-height: 1.4;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="dots">
+        <span class="dot d1"></span>
+        <span class="dot d2"></span>
+        <span class="dot d3"></span>
+        <span class="dot d4"></span>
+      </div>
+      <span class="title">Page Reader</span>
+    </div>
+
+    <button id="readBtn" class="btn">Read</button>
+    <button id="stopBtn" class="btn">Stop</button>
+
+    <div class="hint">Highlight any spot to start reading from there onward.</div>
+
     <script src="popup.js"></script>
   </body>
 </html>
+
