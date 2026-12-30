@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Quick Page Reader",
+  "version": "1.0",
+  "description": "Reads highlighted text or the active webpage aloud.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
